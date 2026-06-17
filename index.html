@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WalletPay — Wallet &amp; Referral App (Demo)</title>
+  <meta name="description" content="Wallet + Referral Android app demo: signup with OTP, wallet, deposits, withdrawals, referral system and notifications. Responsive HTML prototype." />
+  <meta name="theme-color" content="#6d4bff" />
+  <meta property="og:title" content="WalletPay — Wallet & Referral App Demo" />
+  <meta property="og:description" content="Interactive demo of a wallet + referral mobile app with admin panel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="stage">
+  <div class="stage-inner">
+
+    <!-- Pitch panel (desktop only) -->
+    <div class="pitch">
+      <div class="logo"><span class="dot">&#128176;</span> WalletPay</div>
+      <h1>Wallet + Referral App</h1>
+      <p>An interactive demo built for the PRD &mdash; signup with OTP, wallet, deposit &amp; withdrawal requests, a full referral system, notifications, and a matching admin panel.</p>
+      <div class="feat"><b>&#10003;</b> OTP login, dashboard &amp; wallet</div>
+      <div class="feat"><b>&#10003;</b> Deposit / withdraw with status tracking</div>
+      <div class="feat"><b>&#10003;</b> Referral code, link share &amp; team income</div>
+      <div class="feat"><b>&#10003;</b> Push-style notifications</div>
+      <a class="admin-link" href="admin.html">&#128272; Open Admin Panel &rarr;</a>
+      <p style="margin-top:16px;font-size:.8rem;color:#8a8eb0">Tip: open on your phone &mdash; it runs full-screen like a real app.</p>
+    </div>
+
+    <!-- Phone -->
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+
+        <!-- ===== LOGIN OVERLAY ===== -->
+        <div class="login" id="login">
+          <div class="top">
+            <div class="mark">&#128176;</div>
+            <h2>WalletPay</h2>
+            <p>आपका डिजिटल वॉलेट &amp; रेफरल ऐप</p>
+          </div>
+          <div class="sheet">
+            <!-- Step 1: mobile -->
+            <div id="step-mobile">
+              <h3>Login / Signup</h3>
+              <p class="mut">Enter your mobile number to continue</p>
+              <div class="field">
+                <label>Mobile Number</label>
+                <input type="tel" id="mobile" value="+91 98765 43210" maxlength="16" />
+              </div>
+              <button class="btn" onclick="sendOtp()">Send OTP</button>
+              <p class="muted-link" onclick="enterApp()">Skip &amp; explore demo &rarr;</p>
+            </div>
+            <!-- Step 2: OTP -->
+            <div id="step-otp" class="hide">
+              <h3>Verify OTP</h3>
+              <p class="mut">Code sent to <b id="otpTo">+91 98765 43210</b></p>
+              <div class="otp-row">
+                <input value="1" maxlength="1"><input value="2" maxlength="1">
+                <input value="3" maxlength="1"><input value="4" maxlength="1">
+              </div>
+              <p class="muted-link" style="margin:8px 0 16px">Resend code in 0:24</p>
+              <button class="btn" onclick="enterApp()">Verify &amp; Continue</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== APP BAR ===== -->
+        <div class="appbar" id="appbar">
+          <div class="left">
+            <div class="avatar">R</div>
+            <div>
+              <div class="title" id="barTitle">Hi, Rahul &#128075;</div>
+              <div class="sub" id="barSub">ID: WP-100245</div>
+            </div>
+          </div>
+          <button class="icon-btn" onclick="go('notifications')">&#128276;<span class="badge-dot"></span></button>
+        </div>
+
+        <!-- ===== BODY / SCREENS ===== -->
+        <div class="body">
+          <div class="pad">
+
+            <!-- DASHBOARD -->
+            <section class="view active" id="dashboard">
+              <div class="balance">
+                <div class="lbl">Wallet Balance</div>
+                <div class="amt">&#8377; 12,450.00</div>
+                <div class="row">
+                  <a onclick="go('deposit')"><span class="ic">&#8595;</span>Deposit</a>
+                  <a onclick="go('withdraw')"><span class="ic">&#8593;</span>Withdraw</a>
+                  <a onclick="go('referral')"><span class="ic">&#128279;</span>Refer</a>
+                </div>
+              </div>
+              <div class="stat-grid">
+                <div class="stat"><div class="v">&#8377;3,280</div><div class="k">Total Earnings</div></div>
+                <div class="stat"><div class="v">18</div><div class="k">Referrals</div></div>
+                <div class="stat"><div class="v">&#8377;9,000</div><div class="k">Deposited</div></div>
+              </div>
+              <div class="sec-head"><h3>Latest Transactions</h3><a onclick="go('wallet')">See all</a></div>
+              <div class="txn"><div class="ic in">&#8595;</div><div class="meta"><div class="t">Deposit Approved</div><div class="d">17 Jun, 2:14 PM</div></div><div class="val in">+&#8377;2,000<span class="st ok">Success</span></div></div>
+              <div class="txn"><div class="ic ref">&#128101;</div><div class="meta"><div class="t">Referral Income</div><div class="d">16 Jun, 11:02 AM</div></div><div class="val in">+&#8377;150<span class="st ok">Success</span></div></div>
+              <div class="txn"><div class="ic out">&#8593;</div><div class="meta"><div class="t">Withdrawal Request</div><div class="d">15 Jun, 6:40 PM</div></div><div class="val out">-&#8377;1,500<span class="st pend">Pending</span></div></div>
+              <div class="txn"><div class="ic ref">&#128101;</div><div class="meta"><div class="t">Referral Income</div><div class="d">14 Jun, 9:20 AM</div></div><div class="val in">+&#8377;150<span class="st ok">Success</span></div></div>
+            </section>
+
+            <!-- WALLET -->
+            <section class="view" id="wallet">
+              <div class="balance">
+                <div class="lbl">Available Balance</div>
+                <div class="amt">&#8377; 12,450.00</div>
+                <div class="row">
+                  <a onclick="go('deposit')"><span class="ic">&#8595;</span>Add Money</a>
+                  <a onclick="go('withdraw')"><span class="ic">&#8593;</span>Withdraw</a>
+                </div>
+              </div>
+              <div class="sec-head"><h3>Transaction History</h3></div>
+              <div class="txn"><div class="ic in">&#8595;</div><div class="meta"><div class="t">Deposit &middot; UPI</div><div class="d">17 Jun, 2:14 PM &middot; #DP8841</div></div><div class="val in">+&#8377;2,000<span class="st ok">Approved</span></div></div>
+              <div class="txn"><div class="ic ref">&#128101;</div><div class="meta"><div class="t">Referral Bonus &middot; Amit</div><div class="d">16 Jun, 11:02 AM</div></div><div class="val in">+&#8377;150<span class="st ok">Credited</span></div></div>
+              <div class="txn"><div class="ic out">&#8593;</div><div class="meta"><div class="t">Withdrawal &middot; Bank</div><div class="d">15 Jun, 6:40 PM &middot; #WD5520</div></div><div class="val out">-&#8377;1,500<span class="st pend">Pending</span></div></div>
+              <div class="txn"><div class="ic in">&#8595;</div><div class="meta"><div class="t">Deposit &middot; UPI</div><div class="d">12 Jun, 1:00 PM &middot; #DP8790</div></div><div class="val in">+&#8377;5,000<span class="st ok">Approved</span></div></div>
+              <div class="txn"><div class="ic out">&#8593;</div><div class="meta"><div class="t">Withdrawal &middot; UPI</div><div class="d">08 Jun, 4:15 PM &middot; #WD5491</div></div><div class="val out">-&#8377;2,000<span class="st rej">Rejected</span></div></div>
+            </section>
+
+            <!-- DEPOSIT -->
+            <section class="view" id="deposit">
+              <div class="sec-head"><h3>Deposit Request</h3></div>
+              <div class="panel">
+                <div class="field"><label>Amount (&#8377;)</label><input type="number" placeholder="Enter amount" value="2000"></div>
+                <div class="field"><label>Payment Method</label>
+                  <select><option>UPI</option><option>Bank Transfer</option><option>USDT</option></select>
+                </div>
+                <div class="field"><label>Pay to UPI</label><input value="walletpay@okhdfcbank" readonly></div>
+                <div class="field"><label>Upload Payment Screenshot</label>
+                  <div class="upload"><div class="ic">&#128247;</div>Tap to upload screenshot<small>PNG / JPG up to 5MB</small></div>
+                </div>
+                <button class="btn" onclick="toast('Deposit request submitted ✓')">Submit Request</button>
+              </div>
+              <div class="sec-head"><h3>Deposit Status Tracking</h3></div>
+              <div class="txn"><div class="ic in">&#8595;</div><div class="meta"><div class="t">&#8377;2,000 &middot; UPI</div><div class="d">#DP8841 &middot; 17 Jun</div></div><div class="val"><span class="chip pend">Reviewing</span></div></div>
+              <div class="txn"><div class="ic in">&#8595;</div><div class="meta"><div class="t">&#8377;5,000 &middot; UPI</div><div class="d">#DP8790 &middot; 12 Jun</div></div><div class="val"><span class="chip ok">Approved</span></div></div>
+            </section>
+
+            <!-- WITHDRAW -->
+            <section class="view" id="withdraw">
+              <div class="sec-head"><h3>Withdrawal Request</h3></div>
+              <div class="panel">
+                <div class="field"><label>Amount (&#8377;)</label><input type="number" placeholder="Min ₹500" value="1500"></div>
+                <div class="field"><label>Withdraw To</label>
+                  <select><option>UPI — rahul@okaxis</option><option>Bank — HDFC ****4421</option></select>
+                </div>
+                <div class="kv"><span>Available</span><span>&#8377;12,450</span></div>
+                <div class="kv"><span>Processing fee</span><span>&#8377;0</span></div>
+                <button class="btn" style="margin-top:14px" onclick="toast('Withdrawal request sent ✓')">Request Withdrawal</button>
+              </div>
+              <div class="sec-head"><h3>Withdrawal History</h3></div>
+              <div class="txn"><div class="ic out">&#8593;</div><div class="meta"><div class="t">&#8377;1,500 &middot; Bank</div><div class="d">#WD5520 &middot; 15 Jun</div></div><div class="val"><span class="chip pend">Pending</span></div></div>
+              <div class="txn"><div class="ic out">&#8593;</div><div class="meta"><div class="t">&#8377;2,000 &middot; UPI</div><div class="d">#WD5491 &middot; 08 Jun</div></div><div class="val"><span class="chip rej">Rejected</span></div></div>
+              <div class="txn"><div class="ic out">&#8593;</div><div class="meta"><div class="t">&#8377;3,000 &middot; Bank</div><div class="d">#WD5403 &middot; 01 Jun</div></div><div class="val"><span class="chip ok">Paid</span></div></div>
+            </section>
+
+            <!-- REFERRAL -->
+            <section class="view" id="referral">
+              <div class="ref-card">
+                <div style="font-size:.82rem;opacity:.9">Your Referral Code</div>
+                <div class="code">RAHUL245</div>
+                <div class="copy" onclick="toast('Referral link copied ✓')">&#128203; Copy Invite Link</div>
+                <div class="share-row">
+                  <a onclick="toast('Opening WhatsApp…')"><span class="ic">&#128241;</span>WhatsApp</a>
+                  <a onclick="toast('Opening Telegram…')"><span class="ic">&#9992;</span>Telegram</a>
+                  <a onclick="toast('Link copied ✓')"><span class="ic">&#128279;</span>Copy</a>
+                </div>
+              </div>
+              <div class="stat-grid" style="margin-top:16px">
+                <div class="stat"><div class="v">18</div><div class="k">Team Members</div></div>
+                <div class="stat"><div class="v">&#8377;3,280</div><div class="k">Referral Income</div></div>
+                <div class="stat"><div class="v">5%</div><div class="k">Commission</div></div>
+              </div>
+              <div class="sec-head"><h3>Team Members</h3><a>18 total</a></div>
+              <div class="panel" style="padding:6px 16px">
+                <div class="member"><div class="av">A</div><div class="meta"><div class="t">Amit Sharma</div><div class="d">Joined 16 Jun &middot; Active</div></div><div class="earn">+&#8377;150</div></div>
+                <div class="member"><div class="av">P</div><div class="meta"><div class="t">Priya Verma</div><div class="d">Joined 14 Jun &middot; Active</div></div><div class="earn">+&#8377;150</div></div>
+                <div class="member"><div class="av">S</div><div class="meta"><div class="t">Suresh K.</div><div class="d">Joined 11 Jun &middot; Active</div></div><div class="earn">+&#8377;320</div></div>
+                <div class="member"><div class="av">N</div><div class="meta"><div class="t">Neha Gupta</div><div class="d">Joined 09 Jun &middot; Pending</div></div><div class="earn">+&#8377;0</div></div>
+              </div>
+            </section>
+
+            <!-- PROFILE -->
+            <section class="view" id="profile">
+              <div class="profile-top">
+                <div class="pic">R</div>
+                <div class="name">Rahul Mehta</div>
+                <div class="id">ID: WP-100245 &middot; +91 98765 43210</div>
+              </div>
+              <div class="menu-item"><div class="ic">&#128100;</div><div class="t">Edit Profile</div><div class="ch">&#8250;</div></div>
+              <div class="menu-item"><div class="ic">&#127974;</div><div class="t">Bank &amp; UPI Details</div><div class="ch">&#8250;</div></div>
+              <div class="menu-item"><div class="ic">&#128179;</div><div class="t">Transaction History</div><div class="ch">&#8250;</div></div>
+              <div class="menu-item"><div class="ic">&#128276;</div><div class="t">Notifications</div><div class="ch">&#8250;</div></div>
+              <div class="menu-item"><div class="ic">&#10067;</div><div class="t">Help &amp; Support</div><div class="ch">&#8250;</div></div>
+              <div class="menu-item" onclick="logout()"><div class="ic" style="background:#fdeaea;color:#ef4444">&#9099;</div><div class="t">Logout</div><div class="ch">&#8250;</div></div>
+              <a class="btn ghost" href="admin.html" style="margin-top:6px">&#128272; Open Admin Panel</a>
+            </section>
+
+            <!-- NOTIFICATIONS -->
+            <section class="view" id="notifications">
+              <div class="sec-head"><h3>Notifications</h3><a onclick="toast('All marked read')">Mark read</a></div>
+              <div class="noti green"><div class="ic">&#9989;</div><div class="meta"><div class="t">Deposit Approved</div><div class="d">Your deposit of &#8377;2,000 has been approved and added to your wallet.</div><div class="time">2 hours ago</div></div></div>
+              <div class="noti green"><div class="ic">&#128184;</div><div class="meta"><div class="t">Withdrawal Approved</div><div class="d">&#8377;3,000 withdrawal paid to HDFC ****4421.</div><div class="time">Yesterday</div></div></div>
+              <div class="noti violet"><div class="ic">&#128101;</div><div class="meta"><div class="t">New Referral Joined</div><div class="d">Amit Sharma joined using your code. You earned &#8377;150.</div><div class="time">2 days ago</div></div></div>
+              <div class="noti amber"><div class="ic">&#128226;</div><div class="meta"><div class="t">New Announcement</div><div class="d">Referral commission increased to 5% this week. Invite &amp; earn more!</div><div class="time">3 days ago</div></div></div>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- ===== BOTTOM NAV ===== -->
+        <nav class="tabbar" id="tabbar">
+          <a class="active" data-tab="dashboard" onclick="go('dashboard')"><span class="ic">&#127968;</span>Home</a>
+          <a data-tab="wallet" onclick="go('wallet')"><span class="ic">&#128188;</span>Wallet</a>
+          <a class="fab" onclick="go('deposit')"><span class="ic">+</span></a>
+          <a data-tab="referral" onclick="go('referral')"><span class="ic">&#128279;</span>Refer</a>
+          <a data-tab="profile" onclick="go('profile')"><span class="ic">&#128100;</span>Profile</a>
+        </nav>
+
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

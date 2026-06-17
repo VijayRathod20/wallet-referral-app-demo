@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WalletPay — Admin Panel (Demo)</title>
+  <meta name="description" content="Admin panel demo for wallet + referral app: user, deposit, withdrawal, referral, notification management and reports." />
+  <meta name="theme-color" content="#14152a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="dot">&#128176;</span> WalletPay</div>
+    <div class="grp">Main</div>
+    <div class="nav-i active" data-p="dashboard" onclick="nav('dashboard')"><span class="ic">&#128202;</span> Dashboard</div>
+    <div class="nav-i" data-p="users" onclick="nav('users')"><span class="ic">&#128101;</span> User Management</div>
+    <div class="grp">Transactions</div>
+    <div class="nav-i" data-p="deposits" onclick="nav('deposits')"><span class="ic">&#8595;</span> Deposit Requests</div>
+    <div class="nav-i" data-p="withdrawals" onclick="nav('withdrawals')"><span class="ic">&#8593;</span> Withdrawals</div>
+    <div class="grp">Growth</div>
+    <div class="nav-i" data-p="referral" onclick="nav('referral')"><span class="ic">&#128279;</span> Referral</div>
+    <div class="nav-i" data-p="notifications" onclick="nav('notifications')"><span class="ic">&#128226;</span> Notifications</div>
+    <div class="nav-i" data-p="reports" onclick="nav('reports')"><span class="ic">&#128203;</span> Reports</div>
+    <a class="back" href="index.html">&larr; Back to User App</a>
+  </aside>
+  <div class="backdrop" id="backdrop" onclick="toggleNav()"></div>
+
+  <!-- ===== Main ===== -->
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="burger" onclick="toggleNav()">&#9776;</button>
+        <span class="ttl" id="topTitle">Dashboard</span>
+      </div>
+      <div class="right">
+        <input class="search" placeholder="Search users, IDs…" />
+        <div class="me"><div class="av">A</div><span class="hide-sm">Admin</span></div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ===== DASHBOARD ===== -->
+      <section class="page active" id="dashboard">
+        <div class="h">Dashboard Overview</div>
+        <div class="sub">Real-time summary of platform activity</div>
+        <div class="cards">
+          <div class="scard"><div class="ic b-violet">&#128101;</div><div class="v">2,418</div><div class="k">Total Users</div><div class="t up">&#9650; 6.2% this week</div></div>
+          <div class="scard"><div class="ic b-green">&#128994;</div><div class="v">1,932</div><div class="k">Active Users</div><div class="t up">&#9650; 3.1% this week</div></div>
+          <div class="scard"><div class="ic b-blue">&#8595;</div><div class="v">&#8377;8.4L</div><div class="k">Total Deposits</div><div class="t up">&#9650; 12% this month</div></div>
+          <div class="scard"><div class="ic b-amber">&#8593;</div><div class="v">&#8377;5.1L</div><div class="k">Total Withdrawals</div><div class="t down">22 pending</div></div>
+        </div>
+        <div class="grid2">
+          <div class="tabwrap">
+            <div class="head"><h3>Pending Deposit Requests</h3><a style="font-size:.8rem;color:var(--indigo);font-weight:600;cursor:pointer" onclick="nav('deposits')">View all</a></div>
+            <table>
+              <tr><th>User</th><th>Amount</th><th>Action</th></tr>
+              <tr><td><div class="u"><div class="av">R</div><div><div class="nm">Rahul M.</div><div class="ph">#DP8841</div></div></div></td><td>&#8377;2,000</td><td><div class="act"><button class="a-ok" onclick="toast('Deposit approved ✓')">Approve</button><button class="a-rej" onclick="toast('Deposit rejected')">Reject</button></div></td></tr>
+              <tr><td><div class="u"><div class="av">P</div><div><div class="nm">Priya V.</div><div class="ph">#DP8842</div></div></div></td><td>&#8377;1,200</td><td><div class="act"><button class="a-ok" onclick="toast('Deposit approved ✓')">Approve</button><button class="a-rej" onclick="toast('Deposit rejected')">Reject</button></div></td></tr>
+            </table>
+          </div>
+          <div class="tabwrap">
+            <div class="head"><h3>Pending Withdrawals</h3><a style="font-size:.8rem;color:var(--indigo);font-weight:600;cursor:pointer" onclick="nav('withdrawals')">View all</a></div>
+            <table>
+              <tr><th>User</th><th>Amount</th><th>Action</th></tr>
+              <tr><td><div class="u"><div class="av">S</div><div><div class="nm">Suresh K.</div><div class="ph">#WD5520</div></div></div></td><td>&#8377;1,500</td><td><div class="act"><button class="a-ok" onclick="toast('Withdrawal approved ✓')">Approve</button><button class="a-rej" onclick="toast('Rejected')">Reject</button></div></td></tr>
+              <tr><td><div class="u"><div class="av">N</div><div><div class="nm">Neha G.</div><div class="ph">#WD5521</div></div></div></td><td>&#8377;3,000</td><td><div class="act"><button class="a-ok" onclick="toast('Withdrawal approved ✓')">Approve</button><button class="a-rej" onclick="toast('Rejected')">Reject</button></div></td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== USERS ===== -->
+      <section class="page" id="users">
+        <div class="h">User Management</div>
+        <div class="sub">View, edit, block or unblock users</div>
+        <div class="tabwrap">
+          <div class="head"><h3>All Users (2,418)</h3><div class="f"><button class="on">All</button><button>Active</button><button>Blocked</button></div></div>
+          <table>
+            <tr><th>User</th><th class="hide-sm">User ID</th><th>Balance</th><th class="hide-sm">Referrals</th><th>Status</th><th>Action</th></tr>
+            <tr><td><div class="u"><div class="av">R</div><div><div class="nm">Rahul Mehta</div><div class="ph">+91 98765 43210</div></div></div></td><td class="hide-sm">WP-100245</td><td>&#8377;12,450</td><td class="hide-sm">18</td><td><span class="tag ok">Active</span></td><td><div class="act"><button class="a-view">Edit</button><button class="a-rej" onclick="toast('User blocked')">Block</button></div></td></tr>
+            <tr><td><div class="u"><div class="av">P</div><div><div class="nm">Priya Verma</div><div class="ph">+91 91234 56780</div></div></div></td><td class="hide-sm">WP-100231</td><td>&#8377;4,200</td><td class="hide-sm">7</td><td><span class="tag ok">Active</span></td><td><div class="act"><button class="a-view">Edit</button><button class="a-rej" onclick="toast('User blocked')">Block</button></div></td></tr>
+            <tr><td><div class="u"><div class="av">S</div><div><div class="nm">Suresh Kumar</div><div class="ph">+91 99887 76655</div></div></div></td><td class="hide-sm">WP-100198</td><td>&#8377;8,900</td><td class="hide-sm">24</td><td><span class="tag blk">Blocked</span></td><td><div class="act"><button class="a-view">Edit</button><button class="a-ok" onclick="toast('User unblocked ✓')">Unblock</button></div></td></tr>
+            <tr><td><div class="u"><div class="av">N</div><div><div class="nm">Neha Gupta</div><div class="ph">+91 90011 22334</div></div></div></td><td class="hide-sm">WP-100177</td><td>&#8377;1,050</td><td class="hide-sm">3</td><td><span class="tag ok">Active</span></td><td><div class="act"><button class="a-view">Edit</button><button class="a-rej" onclick="toast('User blocked')">Block</button></div></td></tr>
+            <tr><td><div class="u"><div class="av">A</div><div><div class="nm">Amit Sharma</div><div class="ph">+91 98000 11223</div></div></div></td><td class="hide-sm">WP-100156</td><td>&#8377;15,600</td><td class="hide-sm">31</td><td><span class="tag ok">Active</span></td><td><div class="act"><button class="a-view">Edit</button><button class="a-rej" onclick="toast('User blocked')">Block</button></div></td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== DEPOSITS ===== -->
+      <section class="page" id="deposits">
+        <div class="h">Deposit Management</div>
+        <div class="sub">Review screenshots and approve or reject deposit requests</div>
+        <div class="tabwrap">
+          <div class="head"><h3>Deposit Requests</h3><div class="f"><button class="on">Pending</button><button>Approved</button><button>Rejected</button></div></div>
+          <table>
+            <tr><th>User</th><th class="hide-sm">Method</th><th>Amount</th><th class="hide-sm">Proof</th><th class="hide-sm">Date</th><th>Action</th></tr>
+            <tr><td><div class="u"><div class="av">R</div><div><div class="nm">Rahul M.</div><div class="ph">#DP8841</div></div></div></td><td class="hide-sm">UPI</td><td>&#8377;2,000</td><td class="hide-sm"><span class="thumb" onclick="toast('Opening screenshot…')">&#128247;</span></td><td class="hide-sm">17 Jun</td><td><div class="act"><button class="a-ok" onclick="toast('Deposit approved ✓')">Approve</button><button class="a-rej" onclick="toast('Deposit rejected')">Reject</button></div></td></tr>
+            <tr><td><div class="u"><div class="av">P</div><div><div class="nm">Priya V.</div><div class="ph">#DP8842</div></div></div></td><td class="hide-sm">UPI</td><td>&#8377;1,200</td><td class="hide-sm"><span class="thumb" onclick="toast('Opening screenshot…')">&#128247;</span></td><td class="hide-sm">17 Jun</td><td><div class="act"><button class="a-ok" onclick="toast('Deposit approved ✓')">Approve</button><button class="a-rej" onclick="toast('Deposit rejected')">Reject</button></div></td></tr>
+            <tr><td><div class="u"><div class="av">A</div><div><div class="nm">Amit S.</div><div class="ph">#DP8838</div></div></div></td><td class="hide-sm">Bank</td><td>&#8377;5,000</td><td class="hide-sm"><span class="thumb" onclick="toast('Opening screenshot…')">&#128247;</span></td><td class="hide-sm">16 Jun</td><td><div class="act"><button class="a-ok" onclick="toast('Deposit approved ✓')">Approve</button><button class="a-rej" onclick="toast('Deposit rejected')">Reject</button></div></td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== WITHDRAWALS ===== -->
+      <section class="page" id="withdrawals">
+        <div class="h">Withdrawal Management</div>
+        <div class="sub">Approve or reject payout requests to bank / UPI</div>
+        <div class="tabwrap">
+          <div class="head"><h3>Withdrawal Requests</h3><div class="f"><button class="on">Pending</button><button>Paid</button><button>Rejected</button></div></div>
+          <table>
+            <tr><th>User</th><th class="hide-sm">To</th><th>Amount</th><th class="hide-sm">Date</th><th>Action</th></tr>
+            <tr><td><div class="u"><div class="av">S</div><div><div class="nm">Suresh K.</div><div class="ph">#WD5520</div></div></div></td><td class="hide-sm">HDFC ****4421</td><td>&#8377;1,500</td><td class="hide-sm">15 Jun</td><td><div class="act"><button class="a-ok" onclick="toast('Withdrawal approved ✓')">Approve</button><button class="a-rej" onclick="toast('Rejected')">Reject</button></div></td></tr>
+            <tr><td><div class="u"><div class="av">N</div><div><div class="nm">Neha G.</div><div class="ph">#WD5521</div></div></div></td><td class="hide-sm">neha@okaxis</td><td>&#8377;3,000</td><td class="hide-sm">15 Jun</td><td><div class="act"><button class="a-ok" onclick="toast('Withdrawal approved ✓')">Approve</button><button class="a-rej" onclick="toast('Rejected')">Reject</button></div></td></tr>
+            <tr><td><div class="u"><div class="av">P</div><div><div class="nm">Priya V.</div><div class="ph">#WD5519</div></div></div></td><td class="hide-sm">priya@oksbi</td><td>&#8377;800</td><td class="hide-sm">14 Jun</td><td><div class="act"><button class="a-ok" onclick="toast('Withdrawal approved ✓')">Approve</button><button class="a-rej" onclick="toast('Rejected')">Reject</button></div></td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== REFERRAL ===== -->
+      <section class="page" id="referral">
+        <div class="h">Referral Management</div>
+        <div class="sub">Set commission rates and view referral performance</div>
+        <div class="grid2">
+          <div class="box">
+            <h3>Commission Settings</h3>
+            <div class="fld"><label>Referral Commission (%)</label><input type="number" value="5"></div>
+            <div class="fld"><label>Min. deposit to qualify (&#8377;)</label><input type="number" value="500"></div>
+            <div class="fld"><label>Commission Type</label><select><option>One-time on first deposit</option><option>Recurring on every deposit</option></select></div>
+            <button class="pbtn" onclick="toast('Commission settings saved ✓')">Save Settings</button>
+          </div>
+          <div class="box">
+            <h3>Top Referrers</h3>
+            <div class="report-row"><span>Amit Sharma &middot; 31 refs</span><b>&#8377;6,450</b></div>
+            <div class="report-row"><span>Suresh Kumar &middot; 24 refs</span><b>&#8377;4,820</b></div>
+            <div class="report-row"><span>Rahul Mehta &middot; 18 refs</span><b>&#8377;3,280</b></div>
+            <div class="report-row"><span>Priya Verma &middot; 7 refs</span><b>&#8377;1,150</b></div>
+            <div class="report-row"><span>Total paid out</span><b>&#8377;48,200</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== NOTIFICATIONS ===== -->
+      <section class="page" id="notifications">
+        <div class="h">Notification Management</div>
+        <div class="sub">Send push notifications and create announcements</div>
+        <div class="grid2">
+          <div class="box">
+            <h3>Send Push Notification</h3>
+            <div class="fld"><label>Audience</label><select><option>All Users</option><option>Active Users</option><option>Specific User</option></select></div>
+            <div class="fld"><label>Title</label><input value="Bonus Offer 🎉"></div>
+            <div class="fld"><label>Message</label><textarea rows="4">Deposit today and get 5% extra cashback in your wallet!</textarea></div>
+            <button class="pbtn" onclick="toast('Push notification sent ✓')">Send Notification</button>
+          </div>
+          <div class="box">
+            <h3>Recent Announcements</h3>
+            <div class="report-row"><span>Referral commission &rarr; 5%</span><span class="tag ok">Sent</span></div>
+            <div class="report-row"><span>Server maintenance notice</span><span class="tag ok">Sent</span></div>
+            <div class="report-row"><span>Weekend cashback offer</span><span class="tag pend">Scheduled</span></div>
+            <div class="report-row"><span>New UPI payment option</span><span class="tag ok">Sent</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== REPORTS ===== -->
+      <section class="page" id="reports">
+        <div class="h">Reports</div>
+        <div class="sub">Daily, monthly and user-activity summaries</div>
+        <div class="cards">
+          <div class="scard"><div class="ic b-blue">&#128197;</div><div class="v">&#8377;42,300</div><div class="k">Today's Deposits</div></div>
+          <div class="scard"><div class="ic b-amber">&#8593;</div><div class="v">&#8377;28,500</div><div class="k">Today's Withdrawals</div></div>
+          <div class="scard"><div class="ic b-violet">&#128101;</div><div class="v">64</div><div class="k">New Signups Today</div></div>
+          <div class="scard"><div class="ic b-green">&#128178;</div><div class="v">&#8377;13,800</div><div class="k">Net Inflow Today</div></div>
+        </div>
+        <div class="grid2">
+          <div class="box">
+            <h3>Monthly Summary — June 2026</h3>
+            <div class="report-row"><span>Total Deposits</span><b>&#8377;8,40,000</b></div>
+            <div class="report-row"><span>Total Withdrawals</span><b>&#8377;5,10,000</b></div>
+            <div class="report-row"><span>Referral Payouts</span><b>&#8377;48,200</b></div>
+            <div class="report-row"><span>New Users</span><b>1,284</b></div>
+            <div class="report-row"><span>Net Platform Inflow</span><b>&#8377;2,81,800</b></div>
+            <button class="pbtn" style="margin-top:14px" onclick="toast('Report exported (CSV) ✓')">Export CSV</button>
+          </div>
+          <div class="box">
+            <h3>User Activity</h3>
+            <div class="report-row"><span>Daily Active Users</span><b>1,932</b></div>
+            <div class="report-row"><span>Avg. session</span><b>6m 12s</b></div>
+            <div class="report-row"><span>Deposit conversion</span><b>38%</b></div>
+            <div class="report-row"><span>Repeat depositors</span><b>61%</b></div>
+            <div class="report-row"><span>Blocked accounts</span><b>14</b></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="admin.js"></script>
+</body>
+</html>
